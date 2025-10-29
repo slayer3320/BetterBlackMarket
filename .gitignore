@@ -1,0 +1,51 @@
+## Build results
+bin/
+obj/
+
+## Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+.vscode/
+
+## Rider
+.idea/
+
+## User-specific files
+*.rsuser
+*~
+
+## NuGet Packages
+*.nupkg
+*.snupkg
+*.nuspec
+**/packages/*
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## MSTest test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+## Backup files
+*.bak
+*.tmp
+
+## OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+## Publish profiles
+*.pubxml
+*.publishproj
+
