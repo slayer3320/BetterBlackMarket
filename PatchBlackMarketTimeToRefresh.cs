@@ -5,24 +5,29 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Linq;
 using UnityEngine;
+using System;
 
 namespace BetterBlackMarket
 {
     /// <summary>
     /// 这个 Transpiler 补丁修改了 BlackMarket.TimeToRefresh 属性的 get 方法。
-    /// 原始代码 (大致):
-    ///   ...
+    /// 原始代码
     ///   float num = Mathf.Max(onRequestRefreshTimeFactorEventContext.Value, 0.01f);
     ///   return TimeSpan.FromTicks((long)((float)this.timeToRefresh * num));
     ///
-    /// 补丁后代码 (大致):
-    ///   ...
+    /// 补丁后代码
     ///   float num = onRequestRefreshTimeFactorEventContext.Value * ModBehaviour.BlackMarketRefreshTimeMultiplier;
     ///   return TimeSpan.FromTicks((long)((float)this.timeToRefresh * num));
     /// </summary>
     [HarmonyPatch(typeof(BlackMarket), "TimeToRefresh", MethodType.Getter)]
     public class PatchBlackMarketTimeToRefresh
     {
+        // static bool Prefix(ref TimeSpan __result)
+        // {
+        //     if (ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round) return false;
+        //     return true;
+        // }
+
         // 目标方法：我们要寻找的 call 指令是 Mathf.Max(float, float)
         private static readonly MethodInfo TargetMethod = AccessTools.Method
         (
@@ -91,7 +96,6 @@ namespace BetterBlackMarket
                 Debug.LogError("[BetterBlackMarket] [Transpiler] 未能成功应用补丁到 BlackMarket.TimeToRefresh.Get()。未找到 'Mathf.Max(..., 0.01f)' 模式。");
             }
 
-            // 返回修改后的指令列表
             return code.AsEnumerable();
         }
     }

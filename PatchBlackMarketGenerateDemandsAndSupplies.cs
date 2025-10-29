@@ -21,66 +21,75 @@ namespace BetterBlackMarket
         static void Postfix(BlackMarket __instance)
         {
             //获取任务中需要的物品ID
-            List<Quest> list = QuestManager.Instance.ActiveQuests;
             List<int> questsItemTypeIDs = new List<int>();
-			foreach (Quest quest in list)
-			{
-				if (quest.Tasks != null)
-				{
-					foreach (Task task in quest.Tasks)
-					{
-                        if (task is SubmitItems submitItems && !submitItems.IsFinished())
+            if (ModBehaviour.IncludeQuestItems)
+            {
+                List<Quest> list = QuestManager.Instance.ActiveQuests;
+				foreach (Quest quest in list)
+                {
+                    if (quest.Tasks != null)
+                    {
+                        foreach (Task task in quest.Tasks)
                         {
-                            questsItemTypeIDs.Add(submitItems.ItemTypeID);
+                            if (task is SubmitItems submitItems && !submitItems.IsFinished())
+                            {
+                                questsItemTypeIDs.Add(submitItems.ItemTypeID);
+                            }
                         }
-					}
-				}
-			}
+                    }
+                }
+            }
 
             //获取升级需要的物品ID
             List<int> perkUpgradeItemTypeIDs = new List<int>();
-            PerkTreeManager.Instance.perkTrees.ForEach(perktree =>
+            if (ModBehaviour.IncludePerkUpgradeItems)
             {
-                foreach (Perk perk in perktree.Perks)
+                PerkTreeManager.Instance.perkTrees.ForEach(perktree =>
                 {
-                    if (perk == null)
+                    foreach (Perk perk in perktree.Perks)
                     {
-                        continue;
-                    }
-
-                    if (!perk.Unlocked && !perk.Unlocking && perk.AreAllParentsUnlocked())
-                    {
-                        FieldInfo fieldInfo = perk.GetType().GetField("requirement", BindingFlags.Instance | BindingFlags.NonPublic);
-                        if (fieldInfo != null)
+                        if (perk == null)
                         {
-                            object value = fieldInfo.GetValue(perk);
-                            PerkRequirement? perkRequirement = value as PerkRequirement;
+                            continue;
+                        }
 
-                            perkRequirement?.cost.items.ToList().ForEach(item =>
+                        if (!perk.Unlocked && !perk.Unlocking && perk.AreAllParentsUnlocked())
+                        {
+                            FieldInfo fieldInfo = perk.GetType().GetField("requirement", BindingFlags.Instance | BindingFlags.NonPublic);
+                            if (fieldInfo != null)
                             {
-                                if ((long)ItemUtilities.GetItemCount(item.id) < item.amount)
+                                object value = fieldInfo.GetValue(perk);
+                                PerkRequirement? perkRequirement = value as PerkRequirement;
+
+                                perkRequirement?.cost.items.ToList().ForEach(item =>
                                 {
-                                    perkUpgradeItemTypeIDs.Add(item.id);
-                                }
-                            });
-                        }
-                        else
-                        {
-                            Debug.Log($"[BetterBlackMarket] [错误] 在 perk 中未找到名为 requirement 的字段。");
+                                    if ((long)ItemUtilities.GetItemCount(item.id) < item.amount)
+                                    {
+                                        perkUpgradeItemTypeIDs.Add(item.id);
+                                    }
+                                });
+                            }
+                            else
+                            {
+                                Debug.Log($"[BetterBlackMarket] [错误] 在 perk 中未找到名为 requirement 的字段。");
+                            }
                         }
                     }
-                }
-            });
+                });
+            }
 
             //获取未获得的钥匙
             List<int> unobtainedKeys = new List<int>();
-            MasterKeysManager.AllPossibleKeys.ForEach(key =>
+            if (ModBehaviour.IncludeUnobtainedKeys)
             {
-                if(!MasterKeysManager.IsActive(key))
+                MasterKeysManager.AllPossibleKeys.ForEach(key =>
                 {
-                    unobtainedKeys.Add(key);
-                }
-            });
+                    if(!MasterKeysManager.IsActive(key))
+                    {
+                        unobtainedKeys.Add(key);
+                    }
+                });
+            }
 
 
 
@@ -155,7 +164,6 @@ namespace BetterBlackMarket
                     traverse.Field("batchCount").SetValue(GetBatchCount(itemIDToSupply));       
                 }
                 
-
                 Debug.Log($"[BetterBlackMarket] 商品 ID: {itemIDToSupply}, BatchCount: {GetBatchCount(itemIDToSupply)}");
 
                 int index = UnityEngine.Random.Range(0, supplies.Count);
