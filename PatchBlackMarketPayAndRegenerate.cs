@@ -3,6 +3,7 @@ using Duckov.BlackMarkets;
 using Duckov.Economy;
 using UnityEngine;
 using Duckov.UI;
+using Duckov.BlackMarkets.UI;
 
 namespace BetterBlackMarket
 {
@@ -29,6 +30,7 @@ namespace BetterBlackMarket
                     {
                         Debug.Log($"[BetterBlackMarket] 使用黑市笔记刷新成功");
                         Traverse.Create(__instance).Method("GenerateDemandsAndSupplies").GetValue();
+                        Traverse.Create(BlackMarketView.Instance).Method("RefreshRefreshButton").GetValue();
                     }
                     else
                     {

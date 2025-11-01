@@ -15,7 +15,7 @@ namespace BetterBlackMarket
             if(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round)
             {
                 Traverse.Create(__instance).Field("refreshETAText").GetValue<TextMeshProUGUI>().text 
-                = "撤离成功后补充刷新次数";
+                = "撤离成功后";
             }
 
             Traverse.Create(__instance).Field("btn_refresh").GetValue<Button>()
@@ -27,7 +27,7 @@ namespace BetterBlackMarket
 
                     if(ModBehaviour.UseNote && __instance.Target.RefreshChance == 0)
                     {
-                        text.text = "使用黑市笔记刷新";
+                        text.text = "黑市笔记刷新";
                     }
                     else
                     {

@@ -14,33 +14,27 @@ namespace BetterBlackMarket
     [HarmonyPatch(typeof(LevelManager), "Start")]
     public class PatchLevelManagerStart
     {
-
+        static bool isRegistered = false;
         static void Prefix(LevelManager __instance)
         {
+            if(isRegistered) return;
             LevelManager.OnEvacuated += OnEvacuated;
+            isRegistered = true;
         }
-        //static float _lastEvacuatedAt = -999f;
-        static List<EvacuationInfo> evacuationInfos = new List<EvacuationInfo>();
+
         public static void OnEvacuated(EvacuationInfo evacuationInfo)
         {
-            // if (Time.time - _lastEvacuatedAt < 1f)
-            // {
-            //     return;
-            // }
-            // _lastEvacuatedAt = Time.time;
-
-            if(evacuationInfos.Where(e => e.subsceneID == evacuationInfo.subsceneID).Any())
+            if(evacuationInfo.position == Vector3.zero)
             {
                 return;
             }
-            evacuationInfos.Add(evacuationInfo);
 
             if (ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round)
             {
                 int before = BlackMarket.Instance.RefreshChance;
-                Debug.Log($"[BetterBlackMarket] 撤离成功 刷新次数 (Before: {before}, After: {before + ModBehaviour.RoundRefreshCount})");
+                Debug.Log($"[BetterBlackMarket] 撤离成功 刷新次数 (Before: {BlackMarket.Instance.RefreshChance})");
                 BlackMarket.Instance.RefreshChance += ModBehaviour.RoundRefreshCount;
-
+                Debug.Log($"[BetterBlackMarket] 撤离成功 刷新次数 (After: {BlackMarket.Instance.RefreshChance})");
                 //延迟1s后运行
                 ModBehaviour.ModUI?.StartCoroutine(WaitAndPush());
             }
