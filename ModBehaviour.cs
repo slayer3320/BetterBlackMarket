@@ -3,6 +3,7 @@ using Duckov.UI.Animations;
 using Duckov.Utilities;
 using HarmonyLib;
 using ItemStatsSystem;
+using SodaCraft.Localizations;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -57,6 +58,9 @@ namespace BetterBlackMarket
 
             ModUI = gameObject.AddComponent<ModUI>();
             LoadSettings();
+            
+            Localization.Initialize();
+            SubscribeToLanguageChange();
 
             harmony = new Harmony(Id);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
@@ -64,7 +68,28 @@ namespace BetterBlackMarket
 
         private void OnDisable()
         {
+            UnsubscribeFromLanguageChange();
+            
             harmony?.UnpatchAll(Id);
+        }
+
+        private void SubscribeToLanguageChange()
+        {
+            LocalizationManager.OnSetLanguage += OnLanguageChanged;
+            Debug.Log("[BetterBlackMarket] 已订阅游戏语言切换事件");
+        }
+
+        private void UnsubscribeFromLanguageChange()
+        {
+            LocalizationManager.OnSetLanguage -= OnLanguageChanged;
+            Debug.Log("[BetterBlackMarket] 已取消订阅游戏语言切换事件");
+        }
+
+        private void OnLanguageChanged(SystemLanguage newLanguage)
+        {
+            Debug.Log($"[BetterBlackMarket] 检测到语言切换: {newLanguage}");
+            Localization.Reinitialize();
+            Debug.Log("[BetterBlackMarket] 本地化系统已重新初始化");
         }
 
         public static void SaveSettings()

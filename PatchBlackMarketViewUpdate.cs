@@ -15,8 +15,10 @@ namespace BetterBlackMarket
             if(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round)
             {
                 Traverse.Create(__instance).Field("refreshETAText").GetValue<TextMeshProUGUI>().text 
-                = "撤离成功后";
+                = Localization.GetText(Localization.BBM_AFTER_EVACUATION);
             }
+
+            
 
             Traverse.Create(__instance).Field("btn_refresh").GetValue<Button>()
                 .GetComponentsInChildren<TextMeshProUGUI>().ToList()
@@ -27,11 +29,11 @@ namespace BetterBlackMarket
 
                     if(ModBehaviour.UseNote && __instance.Target.RefreshChance == 0)
                     {
-                        text.text = "黑市笔记刷新";
+                        text.text = Localization.GetText(Localization.BBM_REFRESH_WITH_NOTE);
                     }
                     else
                     {
-                        text.text = "刷新";
+                        text.text = Localization.GetText(Localization.BBM_REFRESH);
                     }
                 });
         }

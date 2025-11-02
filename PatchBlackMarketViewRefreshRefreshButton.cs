@@ -20,7 +20,7 @@ namespace BetterBlackMarket
                     .SetActive(count > 0);
 
                 Traverse.Create(__instance).Field("refreshChanceText").GetValue<TextMeshProUGUI>()
-                    .text = "剩余数量:" + count;
+                    .text = Localization.GetText(Localization.BBM_REMAINING_COUNT, count);
             }
         }
     }

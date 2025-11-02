@@ -211,7 +211,7 @@ namespace BetterBlackMarket
         {
             if (i + j + k != 100)
             {
-                UnityEngine.Debug.LogWarning($"[BetterBlackMarket] 概率值总和不为100%: i={i}, j={j}, k={k}, 总和={i + j + k}");
+                Debug.LogWarning($"[BetterBlackMarket] 概率值总和不为100%: i={i}, j={j}, k={k}, 总和={i + j + k}");
                 float total = i + j + k;
                 i = Mathf.RoundToInt((float)i / total * 100);
                 j = Mathf.RoundToInt((float)j / total * 100);

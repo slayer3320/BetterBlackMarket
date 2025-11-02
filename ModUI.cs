@@ -61,7 +61,7 @@ namespace BetterBlackMarket
                     GUI.skin = customSkin;
                 }
                 
-                windowRect = GUILayout.Window(0, windowRect, DrawMenu, "BetterBlackMarket Settings");
+                windowRect = GUILayout.Window(0, windowRect, DrawMenu, Localization.GetText(Localization.BBM_WINDOW_TITLE));
 
                 GUI.skin = originalSkin;
             }
@@ -72,11 +72,11 @@ namespace BetterBlackMarket
             bool isEnterPressed = Event.current.type == EventType.KeyDown && (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter);
 
 			GUILayout.Space(10);
-            GUILayout.Label("刷新概率设置");
+            GUILayout.Label(Localization.GetText(Localization.BBM_REFRESH_PROB_SETTINGS));
             GUILayout.Space(5);
 
             GUILayout.BeginHorizontal();
-            GUILayout.Label("特殊刷新概率", GUILayout.Width(200));
+            GUILayout.Label(Localization.GetText(Localization.BBM_SPECIAL_REFRESH_PROB), GUILayout.Width(200));
             GUI.SetNextControlName("probTextField");
             ModBehaviour.ProbString = GUILayout.TextField(ModBehaviour.ProbString, GUILayout.Width(80), GUILayout.Height(30));
             GUILayout.EndHorizontal();
@@ -96,7 +96,7 @@ namespace BetterBlackMarket
             
 			GUILayout.Space(10);
 
-			var newUseNote = GUILayout.Toggle(ModBehaviour.UseNote, "使用黑市笔记刷新");
+			var newUseNote = GUILayout.Toggle(ModBehaviour.UseNote, Localization.GetText(Localization.BBM_USE_BLACK_MARKET_NOTE));
 			if (newUseNote != ModBehaviour.UseNote)
 			{
 				ModBehaviour.UseNote = newUseNote;
@@ -105,9 +105,9 @@ namespace BetterBlackMarket
 
 			GUILayout.Space(10);
 
-			GUILayout.Label("刷新类型");
+			GUILayout.Label(Localization.GetText(Localization.BBM_REFRESH_TYPE));
 			GUILayout.BeginHorizontal();
-			if (GUILayout.Toggle(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Time, "按时间刷新"))
+			if (GUILayout.Toggle(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Time, Localization.GetText(Localization.BBM_TIME_REFRESH)))
 			{
 				if (ModBehaviour.RefreshType != ModBehaviour.RefreshTypeEnum.Time)
 				{
@@ -115,7 +115,7 @@ namespace BetterBlackMarket
 					ModBehaviour.SaveSettings();
 				}
 			}
-			if (GUILayout.Toggle(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round, "撤离成功刷新"))
+			if (GUILayout.Toggle(ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round, Localization.GetText(Localization.BBM_ROUND_SUCCESS_REFRESH)))
 			{
 				if (ModBehaviour.RefreshType != ModBehaviour.RefreshTypeEnum.Round)
 				{
@@ -128,10 +128,10 @@ namespace BetterBlackMarket
 
 			if (ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Time)
 			{
-				GUILayout.Label("刷新时间设置");
+				GUILayout.Label(Localization.GetText(Localization.BBM_REFRESH_TIME_SETTINGS));
 				GUILayout.Space(5);
 				GUILayout.BeginHorizontal();
-				GUILayout.Label("刷新时间倍率", GUILayout.Width(200));
+				GUILayout.Label(Localization.GetText(Localization.BBM_REFRESH_TIME_MULTIPLIER), GUILayout.Width(200));
 				GUI.SetNextControlName("multTextField");
 				ModBehaviour.MultString = GUILayout.TextField(ModBehaviour.MultString, GUILayout.Width(80), GUILayout.Height(30));
 				GUILayout.EndHorizontal();
@@ -149,10 +149,10 @@ namespace BetterBlackMarket
 			}
 			else if (ModBehaviour.RefreshType == ModBehaviour.RefreshTypeEnum.Round)
 			{
-				GUILayout.Label("对局刷新设置");
+				GUILayout.Label(Localization.GetText(Localization.BBM_ROUND_REFRESH_SETTINGS));
 				GUILayout.Space(5);
 				GUILayout.BeginHorizontal();
-				GUILayout.Label($"撤离成功增加的刷新次数: {ModBehaviour.RoundRefreshCount}", GUILayout.Width(300));
+				GUILayout.Label(Localization.GetText(Localization.BBM_ROUND_REFRESH_COUNT, ModBehaviour.RoundRefreshCount), GUILayout.Width(300));
 				GUILayout.EndHorizontal();
 				var roundSlider = GUILayout.HorizontalSlider(ModBehaviour.RoundRefreshCount, 1f, 5f);
 				int newRound = Mathf.Clamp(Mathf.RoundToInt(roundSlider), 1, 5);
@@ -164,22 +164,22 @@ namespace BetterBlackMarket
 			}
 
 			GUILayout.Space(20);
-			GUILayout.Label("包含物品类型");
+			GUILayout.Label(Localization.GetText(Localization.BBM_INCLUDE_ITEM_TYPES));
 			GUILayout.Space(5);
 			GUILayout.BeginVertical("box");
-			var newIncludeKeys = GUILayout.Toggle(ModBehaviour.IncludeUnobtainedKeys, "包含未获得的钥匙");
+			var newIncludeKeys = GUILayout.Toggle(ModBehaviour.IncludeUnobtainedKeys, Localization.GetText(Localization.BBM_INCLUDE_UNOBTAINED_KEYS));
 			if (newIncludeKeys != ModBehaviour.IncludeUnobtainedKeys)
 			{
 				ModBehaviour.IncludeUnobtainedKeys = newIncludeKeys;
 				ModBehaviour.SaveSettings();
 			}
-			var newIncludePerk = GUILayout.Toggle(ModBehaviour.IncludePerkUpgradeItems, "包含升级需要的物品");
+			var newIncludePerk = GUILayout.Toggle(ModBehaviour.IncludePerkUpgradeItems, Localization.GetText(Localization.BBM_INCLUDE_PERK_ITEMS));
 			if (newIncludePerk != ModBehaviour.IncludePerkUpgradeItems)
 			{
 				ModBehaviour.IncludePerkUpgradeItems = newIncludePerk;
 				ModBehaviour.SaveSettings();
 			}
-			var newIncludeQuest = GUILayout.Toggle(ModBehaviour.IncludeQuestItems, "包含任务中需要的物品");
+			var newIncludeQuest = GUILayout.Toggle(ModBehaviour.IncludeQuestItems, Localization.GetText(Localization.BBM_INCLUDE_QUEST_ITEMS));
 			if (newIncludeQuest != ModBehaviour.IncludeQuestItems)
 			{
 				ModBehaviour.IncludeQuestItems = newIncludeQuest;
@@ -188,22 +188,22 @@ namespace BetterBlackMarket
 			GUILayout.EndVertical();
 
 			GUILayout.Space(20);
-			GUILayout.Label("过滤物品");
+			GUILayout.Label(Localization.GetText(Localization.BBM_FILTER_ITEMS));
 			GUILayout.Space(5);
 			GUILayout.BeginVertical("box");
-			var newDeleteCold = GUILayout.Toggle(ModBehaviour.DeleteColdNuclearFragment, "过滤冷核/赤核碎片");
+			var newDeleteCold = GUILayout.Toggle(ModBehaviour.DeleteColdNuclearFragment, Localization.GetText(Localization.BBM_FILTER_COLD_NUCLEAR));
 			if (newDeleteCold != ModBehaviour.DeleteColdNuclearFragment)
 			{
 				ModBehaviour.DeleteColdNuclearFragment = newDeleteCold;
 				ModBehaviour.SaveSettings();
 			}
-			var newDeleteBlue = GUILayout.Toggle(ModBehaviour.DeleteBlueBlock, "过滤蓝色方块");
+			var newDeleteBlue = GUILayout.Toggle(ModBehaviour.DeleteBlueBlock, Localization.GetText(Localization.BBM_FILTER_BLUE_BLOCK));
 			if (newDeleteBlue != ModBehaviour.DeleteBlueBlock)
 			{
 				ModBehaviour.DeleteBlueBlock = newDeleteBlue;
 				ModBehaviour.SaveSettings();
 			}
-			var newDeleteFish = GUILayout.Toggle(ModBehaviour.DeleteFish, "过滤鱼类");
+			var newDeleteFish = GUILayout.Toggle(ModBehaviour.DeleteFish, Localization.GetText(Localization.BBM_FILTER_FISH));
 			if (newDeleteFish != ModBehaviour.DeleteFish)
 			{
 				ModBehaviour.DeleteFish = newDeleteFish;
@@ -213,7 +213,7 @@ namespace BetterBlackMarket
 
             GUILayout.Space(20);
 
-            if (GUILayout.Button("关闭"))
+            if (GUILayout.Button(Localization.GetText(Localization.BBM_CLOSE)))
             {
                 showMenu = false;
             }
