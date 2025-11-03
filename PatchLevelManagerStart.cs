@@ -22,6 +22,14 @@ namespace BetterBlackMarket
             isRegistered = true;
         }
 
+        public static void Unregister()
+        {
+            if (!isRegistered) return;
+            LevelManager.OnEvacuated -= OnEvacuated;
+            isRegistered = false;
+            Debug.Log("[BetterBlackMarket] 已取消订阅 LevelManager.OnEvacuated 事件");
+        }
+
         public static void OnEvacuated(EvacuationInfo evacuationInfo)
         {
             if(evacuationInfo.position == Vector3.zero)

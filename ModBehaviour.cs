@@ -70,6 +70,8 @@ namespace BetterBlackMarket
         {
             UnsubscribeFromLanguageChange();
             
+            PatchLevelManagerStart.Unregister();
+            
             harmony?.UnpatchAll(Id);
         }
 
