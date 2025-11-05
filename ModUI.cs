@@ -1,3 +1,4 @@
+using ItemStatsSystem;
 using UnityEngine;
 
 namespace BetterBlackMarket
@@ -20,6 +21,15 @@ namespace BetterBlackMarket
             if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.Semicolon))
             {
                 showMenu = !showMenu;
+            }
+
+            if ((Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) 
+                && Input.GetKey(KeyCode.UpArrow) 
+                && Input.GetKey(KeyCode.DownArrow)
+                && (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow)))
+            {
+                ItemUtilities.
+                SendToPlayerStorage(ItemAssetsCollection.InstantiateSync(424), false);
             }
         }
 

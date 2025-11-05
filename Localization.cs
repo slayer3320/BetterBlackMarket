@@ -26,8 +26,6 @@ namespace BetterBlackMarket
         public const string BBM_FILTER_BLUE_BLOCK = "BBM_FilterBlueBlock";
         public const string BBM_FILTER_FISH = "BBM_FilterFish";
         public const string BBM_CLOSE = "BBM_Close";
-        public const string BBM_NOTE_REFRESH_SUCCESS = "BBM_NoteRefreshSuccess";
-        public const string BBM_NOTE_REFRESH_FAILED = "BBM_NoteRefreshFailed";
         public const string BBM_NOTE_INSUFFICIENT = "BBM_NoteInsufficient";
         
         // BlackMarketView 相关文本
@@ -130,8 +128,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "过滤蓝色方块" },
                 { BBM_FILTER_FISH, "过滤鱼类" },
                 { BBM_CLOSE, "关闭" },
-                { BBM_NOTE_REFRESH_SUCCESS, "使用黑市笔记刷新成功" },
-                { BBM_NOTE_REFRESH_FAILED, "使用黑市笔记刷新失败" },
                 { BBM_NOTE_INSUFFICIENT, "黑市笔记数量不足" },
                 { BBM_AFTER_EVACUATION, "撤离成功后" },
                 { BBM_REFRESH_WITH_NOTE, "黑市笔记刷新" },
@@ -167,8 +163,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "過濾藍色方塊" },
                 { BBM_FILTER_FISH, "過濾魚類" },
                 { BBM_CLOSE, "關閉" },
-                { BBM_NOTE_REFRESH_SUCCESS, "使用黑市筆記刷新成功" },
-                { BBM_NOTE_REFRESH_FAILED, "使用黑市筆記刷新失敗" },
                 { BBM_NOTE_INSUFFICIENT, "黑市筆記數量不足" },
                 { BBM_AFTER_EVACUATION, "撤離成功後" },
                 { BBM_REFRESH_WITH_NOTE, "黑市筆記刷新" },
@@ -204,8 +198,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "Filter Blue Blocks" },
                 { BBM_FILTER_FISH, "Filter Fish" },
                 { BBM_CLOSE, "Close" },
-                { BBM_NOTE_REFRESH_SUCCESS, "Successfully refreshed using Black Market Note" },
-                { BBM_NOTE_REFRESH_FAILED, "Failed to refresh using Black Market Note" },
                 { BBM_NOTE_INSUFFICIENT, "Insufficient Black Market Notes" },
                 { BBM_AFTER_EVACUATION, "After Successful Evacuation" },
                 { BBM_REFRESH_WITH_NOTE, "Refresh with Note" },
@@ -241,8 +233,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "青いブロックをフィルター" },
                 { BBM_FILTER_FISH, "魚をフィルター" },
                 { BBM_CLOSE, "閉じる" },
-                { BBM_NOTE_REFRESH_SUCCESS, "闇市メモでリフレッシュ成功" },
-                { BBM_NOTE_REFRESH_FAILED, "闇市メモでリフレッシュ失敗" },
                 { BBM_NOTE_INSUFFICIENT, "闇市メモが不足しています" },
                 { BBM_AFTER_EVACUATION, "脱出成功後" },
                 { BBM_REFRESH_WITH_NOTE, "メモでリフレッシュ" },
@@ -278,8 +268,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "파란색 블록 필터" },
                 { BBM_FILTER_FISH, "물고기 필터" },
                 { BBM_CLOSE, "닫기" },
-                { BBM_NOTE_REFRESH_SUCCESS, "암시장 메모로 새로고침 성공" },
-                { BBM_NOTE_REFRESH_FAILED, "암시장 메모로 새로고침 실패" },
                 { BBM_NOTE_INSUFFICIENT, "암시장 메모가 부족합니다" },
                 { BBM_AFTER_EVACUATION, "탈출 성공 후" },
                 { BBM_REFRESH_WITH_NOTE, "메모로 새로고침" },
@@ -315,8 +303,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "Фильтр синих блоков" },
                 { BBM_FILTER_FISH, "Фильтр рыбы" },
                 { BBM_CLOSE, "Закрыть" },
-                { BBM_NOTE_REFRESH_SUCCESS, "Обновление с помощью записки успешно" },
-                { BBM_NOTE_REFRESH_FAILED, "Обновление с помощью записки не удалось" },
                 { BBM_NOTE_INSUFFICIENT, "Недостаточно записок черного рынка" },
                 { BBM_AFTER_EVACUATION, "После успешной эвакуации" },
                 { BBM_REFRESH_WITH_NOTE, "Обновить запиской" },
@@ -352,8 +338,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "Blaue Blöcke filtern" },
                 { BBM_FILTER_FISH, "Fische filtern" },
                 { BBM_CLOSE, "Schließen" },
-                { BBM_NOTE_REFRESH_SUCCESS, "Aktualisierung mit Notiz erfolgreich" },
-                { BBM_NOTE_REFRESH_FAILED, "Aktualisierung mit Notiz fehlgeschlagen" },
                 { BBM_NOTE_INSUFFICIENT, "Nicht genug Schwarzmarkt-Notizen" },
                 { BBM_AFTER_EVACUATION, "Nach erfolgreicher Evakuierung" },
                 { BBM_REFRESH_WITH_NOTE, "Mit Notiz aktualisieren" },
@@ -389,8 +373,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "Filtrer les blocs bleus" },
                 { BBM_FILTER_FISH, "Filtrer les poissons" },
                 { BBM_CLOSE, "Fermer" },
-                { BBM_NOTE_REFRESH_SUCCESS, "Rafraîchissement avec la note réussi" },
-                { BBM_NOTE_REFRESH_FAILED, "Échec du rafraîchissement avec la note" },
                 { BBM_NOTE_INSUFFICIENT, "Notes de marché noir insuffisantes" },
                 { BBM_AFTER_EVACUATION, "Après évacuation réussie" },
                 { BBM_REFRESH_WITH_NOTE, "Rafraîchir avec note" },
@@ -426,8 +408,6 @@ namespace BetterBlackMarket
                 { BBM_FILTER_BLUE_BLOCK, "Filtrar bloques azules" },
                 { BBM_FILTER_FISH, "Filtrar peces" },
                 { BBM_CLOSE, "Cerrar" },
-                { BBM_NOTE_REFRESH_SUCCESS, "Actualización con nota exitosa" },
-                { BBM_NOTE_REFRESH_FAILED, "Actualización con nota fallida" },
                 { BBM_NOTE_INSUFFICIENT, "Notas de mercado negro insuficientes" },
                 { BBM_AFTER_EVACUATION, "Después de evacuación exitosa" },
                 { BBM_REFRESH_WITH_NOTE, "Actualizar con nota" },

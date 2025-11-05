@@ -41,11 +41,16 @@ namespace BetterBlackMarket
             }
 
             //获取升级需要的物品ID
+            List<string> neededPerkTreeIDs = new List<string>() {"StorageExpand", "PhysicalTraining", "Skills", "FoodTable", "PerkTree_WorkBench", "PerkTree_Blue" };
             List<int> perkUpgradeItemTypeIDs = new List<int>();
             if (ModBehaviour.IncludePerkUpgradeItems)
             {
                 PerkTreeManager.Instance.perkTrees.ForEach(perktree =>
                 {
+                    Debug.Log($"[BetterBlackMarket] 寻找技能树ID{Traverse.Create(perktree).Field("perkTreeID").GetValue<string>()}");
+                    
+                    if(!neededPerkTreeIDs.Contains(Traverse.Create(perktree).Field("perkTreeID").GetValue<string>())) return;
+
                     foreach (Perk perk in perktree.Perks)
                     {
                         if (perk == null)
@@ -66,6 +71,7 @@ namespace BetterBlackMarket
                                     if ((long)ItemUtilities.GetItemCount(item.id) < item.amount)
                                     {
                                         perkUpgradeItemTypeIDs.Add(item.id);
+                                        //Debug.Log($"[BetterBlackMarket] 添加{Traverse.Create(perktree).Field("perkTreeID").GetValue<string>()}升级需要的物品ID: {item.id}");
                                     }
                                 });
                             }

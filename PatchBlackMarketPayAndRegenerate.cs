@@ -28,16 +28,16 @@ namespace BetterBlackMarket
                     
                     if(ok)
                     {
-                        Debug.Log($"[BetterBlackMarket] {Localization.GetText(Localization.BBM_NOTE_REFRESH_SUCCESS)}");
+                        Debug.Log("[BetterBlackMarket] 使用黑市笔记刷新成功");
                         Traverse.Create(__instance).Method("GenerateDemandsAndSupplies").GetValue();
                         Traverse.Create(BlackMarketView.Instance).Method("RefreshRefreshButton").GetValue();
                     }
                     else
                     {
-                        Debug.Log($"[BetterBlackMarket] {Localization.GetText(Localization.BBM_NOTE_REFRESH_FAILED)}");
+                        Debug.Log("[BetterBlackMarket] 使用黑市笔记刷新失败");
                     }
 
-                    return true;
+                    return false;
                 }
                 else
                 {
